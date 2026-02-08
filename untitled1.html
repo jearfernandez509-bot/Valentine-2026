@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 120vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, p {
+            margin: 10px 0;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            color: #FF3333;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #FF3333;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 2s;
+            opacity: 0;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #FF3333;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 4s;
+            opacity: 0;
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #FF3333;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 6s;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .counter {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 3s;
+            opacity: 0;
+        }
+
+        .valentine-buttons button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .valentine-buttons button:hover {
+            transform: scale(1.2);
+        }
+
+        .yes {
+            background-color: #ff6b81;
+            color: white;
+        }
+
+        .no {
+            background-color: #fff;
+            color: #ff6b81;
+        }
+
+        .response {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #FF3333;
+        }
+
+        iframe {
+            margin-top: 20px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1> Hi there, Mahal ko! Happy Valentine's Day! 🤍🤍🤍</h1>
+    <h2>It's been <span class="counter" id="timeCounter"></span> since you said YES to me hihi!</h2>
+    <h3>Every day with you feels special,  
+      but this coming Valentine's Day,  
+      I want to make it unforgettable. And here's a song that I dedicated to you po.🥰</h3>
+
+    <!-- YouTube Embed -->
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/slva-QsmjL4?si=XoUleC6BupAGAXrD" 
+        title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+        encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen>
+    </iframe>
+
+    <p><b>Will you be my Valentine and go out with me on February 14? 💌<b></p>
+    <div class="valentine-buttons">
+        <button class="yes" onclick="valentineResponse('YES')">YES</button>
+        <button class="no" onclick="valentineResponse('NO')">NO</button>
+    </div>
+
+    <div class="response" id="responseText"></div>
+
+    <script>
+        // Countdown since she said YES
+        const startDate = new Date("2025-02-19T00:00:00"); // Replace with the date she said YES
+        const counter = document.getElementById("timeCounter");
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate; // milliseconds
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            counter.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Valentine YES/NO response
+        function valentineResponse(answer) {
+            const response = document.getElementById("responseText");
+            if(answer === "YES") {
+                response.textContent = "YEHEYYY! I'm so happy you said YES BABA!";
+            } else {
+                response.textContent = "Oh okay... look oh I'm sad na:<";
+            }
+        }
+    </script>
+
+</body>
+</html>
